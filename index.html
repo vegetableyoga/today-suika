@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>今日の西瓜 - 西瓜哲学 百八訓</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="images/logo-black.jpg">
+
+  <!-- Google Fonts: Shippori Mincho -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===============================
+       1. ホーム画面
+       =============================== -->
+  <section id="view-home" class="view active">
+    <div class="home-container">
+      <header class="home-header">
+        <img src="images/logo.png" alt="西瓜哲学ロゴ" class="home-logo">
+        <h1 class="app-title">今日の西瓜</h1>
+        <p class="app-sub">西瓜哲学 百八の教え</p>
+      </header>
+
+      <main class="home-main">
+        <button id="btn-draw" class="btn-primary">
+          <span class="btn-leaf"></span>
+          <span class="btn-text">教えを引く</span>
+        </button>
+      </main>
+
+      <footer class="home-footer">
+        <button id="btn-open-index" class="btn-sub">目録（百八訓一覧）</button>
+        <p class="tagline">Watermelon is a vegetable.</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===============================
+       2. 3秒間の呼吸・演出画面
+       =============================== -->
+  <section id="view-drawing" class="view">
+    <div class="drawing-container">
+      <div class="breathe-wrapper">
+        <img src="images/logo.png" alt="西瓜哲学ロゴ" class="breathe-logo">
+        <div class="breathe-circle"></div>
+      </div>
+      <p class="breathe-guide">呼吸をひとつ、調える</p>
+      <div id="drawing-result-number" class="drawn-number"></div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       3. エッセイ全画面表示
+       =============================== -->
+  <section id="view-essay" class="view">
+    <div class="essay-container">
+      <nav class="essay-nav">
+        <span class="essay-nav-label">今日の西瓜</span>
+        <button id="btn-close-essay" class="btn-icon" aria-label="ホームへ戻る">✕</button>
+      </nav>
+
+      <article class="essay-content">
+        <header class="essay-header">
+          <div id="essay-number" class="essay-number">第一訓</div>
+          <h2 id="essay-title" class="essay-title">タイトル</h2>
+        </header>
+
+        <div id="essay-body" class="essay-body">
+          <!-- 本文が動的に挿入される -->
+        </div>
+
+        <footer class="essay-footer">
+          <div class="seed-divider">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="essay-actions">
+            <button id="btn-redraw" class="btn-primary-small">もう一訓引く</button>
+            <button id="btn-back-home" class="btn-sub-small">ホームへ戻る</button>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===============================
+       4. 目録（一覧）画面
+       =============================== -->
+  <section id="view-index" class="view">
+    <div class="index-container">
+      <nav class="index-nav">
+        <button id="btn-close-index" class="btn-icon" aria-label="戻る">←</button>
+        <h2 class="index-heading">目録</h2>
+        <span style="width: 24px;"></span>
+      </nav>
+
+      <ul id="index-list" class="index-list">
+        <!-- 001〜108が動的に挿入される -->
+      </ul>
+    </div>
+  </section>
+
+  <script src="essays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
